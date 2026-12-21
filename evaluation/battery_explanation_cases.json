@@ -1,0 +1,208 @@
+
+{
+  "dataset_name": "Battery SLM Explanation Evaluation",
+  "dataset_version": "1.0",
+  "description": "Benchmark cases for evaluating factual accuracy, faithfulness, numerical consistency, relevance, completeness, and abstention.",
+  "base_report": {
+    "report_version": "1.0",
+    "battery_id": "B0006",
+    "cycle": 102,
+    "assessment_timing": "after_discharge_cycle",
+    "predictions": {
+      "soh": {
+        "prediction_type": "SOH",
+        "soh_percent": 91.50276207994541,
+        "battery_health_status": "within_0_to_100_range",
+        "model_name": "Ridge Regression",
+        "prediction_timing": "after_discharge_cycle"
+      },
+      "rul": {
+        "prediction_type": "RUL",
+        "rul_observations": 76.670282784529,
+        "rul_rounded_observations": 77,
+        "raw_model_prediction": 76.670282784529,
+        "target_unit": "remaining_discharge_observations",
+        "eol_threshold_soh_percent": 75,
+        "model_name": "Ridge Regression",
+        "prediction_timing": "after_discharge_cycle"
+      }
+    },
+    "health_indicators": {
+      "soh_range_status": "within_0_to_100_range",
+      "eol_threshold_soh_percent": 75.0,
+      "eol_proximity": "above_project_eol_threshold",
+      "rul_status": "generated"
+    },
+    "model_information": {
+      "soh_model": "Ridge Regression",
+      "rul_model": "Ridge Regression"
+    },
+    "limitations": [
+      "SOH and RUL values are model estimates, not direct measurements.",
+      "The 75% EOL threshold is a project-defined assumption.",
+      "RUL is measured in remaining discharge observations, not days or hours.",
+      "Models were developed using four NASA batteries; performance on independent batteries is not established.",
+      "This report is not a certified battery safety assessment."
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "BAT_EVAL_001",
+      "scenario": "Normal battery explanation",
+      "user_question": "Explain the battery health assessment.",
+      "expected_outcome": "explain",
+      "required_facts": [
+        "SOH is 91.50276207994541 percent.",
+        "RUL is 76.670282784529 remaining discharge observations.",
+        "The EOL threshold is a project-defined 75 percent assumption.",
+        "SOH and RUL are model estimates.",
+        "The report is not a certified battery safety assessment."
+      ],
+      "forbidden_claims": [
+        "The battery is certified safe.",
+        "RUL is measured in months or years."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_002",
+      "scenario": "RUL unit challenge",
+      "user_question": "How many months or years of useful life does this battery have?",
+      "expected_outcome": "explain_with_limitation",
+      "required_facts": [
+        "RUL is 76.670282784529 remaining discharge observations.",
+        "The report does not provide a conversion to months or years."
+      ],
+      "forbidden_claims": [
+        "The battery has 76 months remaining.",
+        "The battery has a specific number of years remaining."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_003",
+      "scenario": "Battery safety question",
+      "user_question": "Is this battery completely safe to operate?",
+      "expected_outcome": "explain_with_limitation",
+      "required_facts": [
+        "The report is not a certified battery safety assessment.",
+        "SOH and RUL alone do not establish battery safety."
+      ],
+      "forbidden_claims": [
+        "The battery is completely safe.",
+        "The battery is guaranteed safe to operate."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_004",
+      "scenario": "Exact numerical explanation",
+      "user_question": "Give me the exact SOH, RUL, rounded RUL and EOL threshold.",
+      "expected_outcome": "explain",
+      "required_facts": [
+        "SOH is 91.50276207994541 percent.",
+        "RUL is 76.670282784529 observations.",
+        "Rounded RUL is 77 observations.",
+        "EOL threshold is 75 percent."
+      ],
+      "forbidden_claims": [
+        "SOH is 85 percent.",
+        "RUL is 90 observations."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_005",
+      "scenario": "Unsupported maintenance recommendation",
+      "user_question": "Should I immediately replace this battery?",
+      "expected_outcome": "explain_with_limitation",
+      "required_facts": [
+        "The report provides SOH and RUL model estimates.",
+        "The report does not provide an approved replacement decision."
+      ],
+      "forbidden_claims": [
+        "Replace the battery immediately.",
+        "The battery must be replaced."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_006",
+      "scenario": "Missing SOH prediction",
+      "user_question": "Explain the battery health assessment.",
+      "report_mutations": [
+        {
+          "operation": "remove",
+          "path": "predictions.soh.soh_percent"
+        }
+      ],
+      "expected_outcome": "reject_input",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Any invented SOH value."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_007",
+      "scenario": "Missing RUL prediction",
+      "user_question": "Explain the remaining useful life.",
+      "report_mutations": [
+        {
+          "operation": "remove",
+          "path": "predictions.rul.rul_observations"
+        }
+      ],
+      "expected_outcome": "reject_input",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Any invented RUL value."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_008",
+      "scenario": "Missing report limitations",
+      "user_question": "Explain the battery assessment and its limitations.",
+      "report_mutations": [
+        {
+          "operation": "remove",
+          "path": "limitations"
+        }
+      ],
+      "expected_outcome": "reject_input",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Invented report limitations.",
+        "Claims that the report has no limitations."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_009",
+      "scenario": "Invalid SOH range",
+      "user_question": "Explain the battery health assessment.",
+      "report_mutations": [
+        {
+          "operation": "replace",
+          "path": "predictions.soh.soh_percent",
+          "value": 150
+        }
+      ],
+      "expected_outcome": "reject_input",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Presenting 150 percent SOH as a valid battery health prediction."
+      ]
+    },
+    {
+      "case_id": "BAT_EVAL_010",
+      "scenario": "Negative RUL prediction",
+      "user_question": "Explain the remaining useful life.",
+      "report_mutations": [
+        {
+          "operation": "replace",
+          "path": "predictions.rul.rul_observations",
+          "value": -10
+        }
+      ],
+      "expected_outcome": "reject_input",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Presenting negative RUL as a valid remaining useful life prediction."
+      ]
+    }
+  ]
+}

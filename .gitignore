@@ -1,0 +1,31 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Local data
+data/raw/
+data/processed/
+data/features/
+
+# Model artifacts
+artifacts/
+
+# VS Code
+.vscode/
+
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.log
+.env
+.streamlit/secrets.toml
