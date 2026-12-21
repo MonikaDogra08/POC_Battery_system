@@ -28,4 +28,4 @@ __pycache__/
 *.db
 *.log
 .env
-.streamlit/secrets.toml
+.streamlit/secrets.tomlreports/ 
