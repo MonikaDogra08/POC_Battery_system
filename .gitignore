@@ -8,8 +8,9 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment variables
+# Environment variables / secrets
 .env
+.streamlit/secrets.toml
 
 # Local data
 data/raw/
@@ -19,13 +20,10 @@ data/features/
 # Model artifacts
 artifacts/
 
-# VS Code
-.vscode/
-
-.venv/
-__pycache__/
-*.pyc
+# Generated files
+reports/
 *.db
 *.log
-.env
-.streamlit/secrets.tomlreports/ 
+
+# VS Code
+.vscode/
