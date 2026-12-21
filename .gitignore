@@ -13,9 +13,10 @@ __pycache__/
 .streamlit/secrets.toml
 
 # Local data
-data/raw/
-data/processed/
-data/features/
+# data/raw/
+# data/processed/
+# data/features/
+data/raw/*.zip
 
 # Model artifacts
 artifacts/
